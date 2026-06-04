@@ -59,3 +59,156 @@ select:focus-visible {
   -ms-overflow-style: none;
   scrollbar-width: none;
 }
+
+@layer components {
+  main button,
+  main a,
+  main input,
+  main textarea,
+  main select,
+  main section.rounded-lg,
+  main div.rounded-lg.border {
+    transition:
+      background-color 180ms ease,
+      border-color 180ms ease,
+      box-shadow 220ms ease,
+      color 180ms ease,
+      opacity 180ms ease,
+      transform 220ms ease;
+  }
+
+  main button,
+  main a.rounded-lg {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+  }
+
+  main button::after,
+  main a.rounded-lg::after {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    border-radius: inherit;
+    background:
+      linear-gradient(
+        110deg,
+        transparent 0%,
+        rgba(255, 255, 255, 0.34) 42%,
+        transparent 58%
+      );
+    content: "";
+    opacity: 0;
+    pointer-events: none;
+    transform: translateX(-55%) skewX(-12deg);
+    transition:
+      opacity 220ms ease,
+      transform 520ms ease;
+  }
+
+  main button > *,
+  main a.rounded-lg > * {
+    position: relative;
+    z-index: 1;
+  }
+
+  main input,
+  main textarea,
+  main select {
+    box-shadow: 0 0 0 0 rgba(15, 118, 110, 0);
+  }
+
+  main input:hover,
+  main textarea:hover,
+  main select:hover {
+    border-color: rgba(15, 118, 110, 0.45);
+    box-shadow: 0 10px 26px rgba(15, 118, 110, 0.08);
+  }
+
+  main section.rounded-lg,
+  main div.rounded-lg.border {
+    will-change: transform, box-shadow;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  main button:not(:disabled):hover,
+  main a.rounded-lg:hover {
+    transform: translateY(-2px);
+    box-shadow:
+      0 16px 34px rgba(17, 24, 39, 0.12),
+      0 0 0 1px rgba(15, 118, 110, 0.08);
+  }
+
+  main button:not(:disabled):hover::after,
+  main a.rounded-lg:hover::after {
+    opacity: 1;
+    transform: translateX(55%) skewX(-12deg);
+  }
+
+  main section.rounded-lg:hover,
+  main div.rounded-lg.border:hover {
+    border-color: rgba(15, 118, 110, 0.28);
+    box-shadow:
+      0 18px 44px rgba(17, 24, 39, 0.09),
+      0 0 0 1px rgba(15, 118, 110, 0.05);
+    transform: translateY(-1px);
+  }
+
+  .dark main button:not(:disabled):hover,
+  .dark main a.rounded-lg:hover {
+    box-shadow:
+      0 18px 38px rgba(0, 0, 0, 0.34),
+      0 0 0 1px rgba(45, 212, 191, 0.20),
+      0 0 22px rgba(45, 212, 191, 0.10);
+  }
+
+  .dark main button::after,
+  .dark main a.rounded-lg::after {
+    background:
+      linear-gradient(
+        110deg,
+        transparent 0%,
+        rgba(45, 212, 191, 0.18) 42%,
+        transparent 58%
+      );
+  }
+
+  .dark main input:hover,
+  .dark main textarea:hover,
+  .dark main select:hover {
+    border-color: rgba(45, 212, 191, 0.34);
+    box-shadow:
+      0 12px 30px rgba(0, 0, 0, 0.28),
+      0 0 0 1px rgba(45, 212, 191, 0.10);
+  }
+
+  .dark main section.rounded-lg:hover,
+  .dark main div.rounded-lg.border:hover {
+    border-color: rgba(45, 212, 191, 0.22);
+    box-shadow:
+      0 18px 42px rgba(0, 0, 0, 0.30),
+      0 0 0 1px rgba(45, 212, 191, 0.08);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  main button,
+  main a,
+  main input,
+  main textarea,
+  main select,
+  main section.rounded-lg,
+  main div.rounded-lg.border,
+  main button::after,
+  main a.rounded-lg::after {
+    transition: none;
+  }
+
+  main button:not(:disabled):hover,
+  main a.rounded-lg:hover,
+  main section.rounded-lg:hover,
+  main div.rounded-lg.border:hover {
+    transform: none;
+  }
+}
