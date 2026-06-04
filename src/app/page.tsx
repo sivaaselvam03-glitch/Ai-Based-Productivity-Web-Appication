@@ -11,8 +11,11 @@ type HomeProps = {
 export default async function Home({ searchParams }: HomeProps) {
   const [session, params] = await Promise.all([auth(), searchParams]);
   const error = Array.isArray(params.error) ? params.error[0] : params.error;
+  const isLegacyDemoSession =
+    session?.user?.email === "demo@example.com" ||
+    session?.user?.name === "Demo User";
 
-  if (!session?.user) {
+  if (!session?.user || isLegacyDemoSession) {
     return <SignInScreen error={error} />;
   }
 

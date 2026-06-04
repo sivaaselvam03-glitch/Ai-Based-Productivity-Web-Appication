@@ -1,7 +1,12 @@
 import { expect, test } from "@playwright/test";
+import { encode } from "@auth/core/jwt";
 
 test.use({
   channel: "chrome"
+});
+
+test.beforeEach(async ({ context }) => {
+  await context.clearCookies();
 });
 
 test("users can sign in with mobile OTP", async ({ page }) => {
@@ -44,4 +49,42 @@ test("users can sign in with mobile OTP", async ({ page }) => {
   );
 
   expect(localWorkspaceKeys.length).toBeGreaterThan(0);
+});
+
+test("old demo sessions are ignored", async ({ context, page }) => {
+  const cookieName = "authjs.session-token";
+  const secret = process.env.AUTH_SECRET;
+
+  if (!secret) {
+    throw new Error("AUTH_SECRET is required for the legacy demo session test.");
+  }
+
+  const sessionToken = await encode({
+    maxAge: 60 * 60,
+    salt: cookieName,
+    secret,
+    token: {
+      email: "demo@example.com",
+      name: "Demo User",
+      picture: null,
+      sub: "demo-user"
+    }
+  });
+
+  await context.addCookies([
+    {
+      name: cookieName,
+      url: "http://127.0.0.1:3100",
+      value: sessionToken
+    }
+  ]);
+
+  await page.goto("/");
+
+  await expect(
+    page.getByRole("heading", {
+      name: "Sign in to your productivity workspace"
+    })
+  ).toBeVisible();
+  await expect(page.getByText(/demo/i)).toHaveCount(0);
 });

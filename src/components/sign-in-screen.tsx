@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState } from "react";
+import { useActionState, useEffect } from "react";
 import {
   Brain,
   CalendarDays,
@@ -47,6 +47,10 @@ export function SignInScreen({ error }: SignInScreenProps) {
   );
   const showOtpStep = phoneState.step === "verify";
   const phoneError = verifyState.error ?? phoneState.error;
+
+  useEffect(() => {
+    window.localStorage.removeItem("ai-productivity-workspace:demo@example.com");
+  }, []);
 
   return (
     <main className="min-h-screen bg-[radial-gradient(circle_at_top_left,_rgba(15,118,110,0.16),_transparent_32%),radial-gradient(circle_at_bottom_right,_rgba(37,99,235,0.12),_transparent_28%),linear-gradient(180deg,#f7f8fb_0%,#eef7f6_100%)] px-4 py-8 text-ink sm:px-6 lg:px-8">
