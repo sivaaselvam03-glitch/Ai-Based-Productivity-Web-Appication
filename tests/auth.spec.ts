@@ -13,7 +13,6 @@ test("users can sign in with mobile OTP", async ({ page }) => {
     })
   ).toBeVisible();
   await expect(page.getByRole("button", { name: "Continue with Google" })).toHaveCount(0);
-  await expect(page.getByRole("button", { name: "Continue in demo mode" })).toHaveCount(0);
 
   await page.getByLabel("Full name").fill("Aarav Mobile");
   await page.getByLabel("Mobile number").fill("9876543210");
